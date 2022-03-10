@@ -12,10 +12,4 @@ Due to Tweet pagination, some Tweet data (AST) may not be available when needed,
 * Tweets should not be stored in a database to it could require a long initial process depending on a user's likes count
 
 ## Solution
-A special endpoint and data store is made specifically for tags that are missing data. Specifically, when a tag page is shown, the `TweetGallery` component will check if a there are tweet data that does not exist in root store's `tweets`. If so, it will call the `/api/tweet` endpoint with the Tweets required, which will be fetched into root store's `extraTweets`. This store is basically a temporary array for all ad hoc tweet data fetched, and will be re-used when other tags needs it.
-
-### Main Changes
-* `extraTweets` and `loadExtraTweets` in root store
-* Extra tweet check in `TweetGallery`
-
-## 
+All missing Tweets not loaded from the first liked tweets page will be loaded on page start into an extra store. When tags are loading images, the extra store will be merged into the main tweet store before filtering.
